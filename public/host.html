@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>疯狂的 Reviewer · 审稿人大作战</title>
+<link rel="icon" href="/icon.svg">
+<link rel="stylesheet" href="/style.css">
+<script src="/common.js" defer></script>
+<script src="/host.js" defer></script>
+</head>
+<body class="host">
+<canvas id="sky" aria-hidden="true"></canvas>
+<header>
+  <div class="brand"><img src="/icon.svg" alt="">审稿人大作战</div>
+  <div class="tools">
+    <button class="sub" id="ios" hidden>iPhone 摇一摇</button><span class="live"><i></i>局域网在线</span>
+    <button class="square" id="sound" title="音乐与音效" aria-label="音乐与音效" data-icon="sound"></button>
+    <button class="square" id="settings" title="游戏设置" aria-label="游戏设置" data-icon="settings"></button>
+    <button class="square" id="fullscreen" title="切换全屏" aria-label="切换全屏" data-icon="full"></button>
+  </div>
+</header>
+<main>
+  <section id="lobby" class="stage">
+    <div class="hero">
+      <canvas id="logo" role="img" aria-label="疯狂的 Reviewer"></canvas>
+      <div class="character">
+        <img src="/reviewer.png" alt="挥着审稿意见、拍下红章的 Reviewer 2" class="boss">
+      </div>
+      <div class="how">
+        <span><i class="pixel phone"></i>摇一摇或连点</span>
+        <b>▸</b><span><i class="pixel bolt"></i>三次淘汰</span>
+        <b>▸</b><span><i class="pixel cup"></i>竞速夺冠</span>
+      </div>
+    </div>
+    <div class="panel join">
+      <h1 class="join-title"><i data-icon="scan"></i>扫码加入</h1>
+      <p id="hint">手机与电脑连接同一局域网</p>
+      <button id="zoom" title="放大二维码"><img id="qr" alt="加入游戏二维码"></button>
+      <a class="url" id="address" target="_blank" rel="noopener"></a>
+      <button id="players" class="players"><i data-icon="users"></i>已加入<strong id="count">0</strong>人<i data-icon="arrow"></i></button>
+      <button class="primary" id="start"><i data-icon="play"></i>开始游戏</button>
+    </div>
+  </section>
+  <section id="battle" class="stage" hidden>
+    <div class="arena">
+      <div class="hud"><em id="round"></em><strong id="time"></strong></div>
+      <div class="speech"><small>REVIEWER 2</small><h1 id="review"></h1></div>
+      <div id="target"><img src="/reviewer.png" alt="" class="boss"><div id="effects"></div><b id="ready"></b></div>
+      <div class="cuts" id="cuts"></div>
+    </div>
+    <div class="panel ranks">
+      <div class="race-head"><h2><i class="pixel cup"></i>实时竞速榜</h2><b id="alive"></b></div>
+      <div class="race-info"><strong id="aim"></strong><span id="next"></span></div>
+      <div id="leaders"></div>
+      <div class="race-foot"><button class="sub" id="abort">结束本局</button><button id="page"></button><span>单位 · 次</span></div>
+    </div>
+  </section>
+  <section id="finish" class="finish" aria-label="本局结果" hidden>
+    <div class="result-card">
+      <div id="winner">
+        <div class="winner-label">FINAL RACE · WINNER</div>
+        <div class="trophy" aria-hidden="true"><i class="pixel cup"></i></div>
+        <h1>科研达人<bdi id="outcome"></bdi></h1>
+        <p>顶住 Reviewer 2 的连环追问，以全场最高累计次数夺冠！</p>
+        <div class="winner-score"><strong id="winnerScore"></strong>次 · 全场最高</div>
+      </div>
+      <div id="eliminated" hidden>
+        <img src="/reviewer.png" alt="">
+        <h1>全员淘汰</h1>
+        <p>Reviewer 2 要求大修，下一局再战！</p>
+      </div>
+      <div id="summary">
+        <span><b id="finalCount"></b> 人参赛</span>
+        <span><b id="finalAlive"></b> 人完赛</span>
+        <span>合计 <b id="finalTotal"></b> 次</span>
+      </div>
+      <div id="reviewerNote">
+        <img src="/reviewer.png" alt="">
+        <div><small>REVIEWER 2 · 最终意见</small>“我还有几个小意见……算了，这次确实写得不错。”<em>决定 · 接收这篇稿件 ✓</em></div>
+      </div>
+    </div>
+    <article class="paper" id="paper" aria-label="论文录用通知">
+      <div class="paper-top"><strong>JOURNAL OF UNSTOPPABLE MOTION</strong><span>审稿用时 <b id="reviewTime"></b></span></div>
+      <div class="paper-label">RESEARCH ARTICLE · FINAL DECISION</div>
+      <h2>论持续改稿表现对 Reviewer 2 接收决定的影响</h2>
+      <div class="authors"><bdi id="paperAuthor"></bdi> · 科研达人　　投稿版本 3.0</div>
+      <div class="paper-body">
+        <div class="abstract"><b>摘要 · ABSTRACT</b>本研究记录了参赛者在高压审稿环境中的持续输出表现。结果显示，稳定节奏与顽强意志能够显著提升终审通过率，并最终推动 Reviewer 2 作出接收决定。</div>
+        <div class="manuscript-lines" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+        <div class="review-box"><b>终审评语　REVIEWER 2</b><strong>主要问题已充分回应。建议接收。</strong>证据扎实，作者展现出了惊人的耐力。</div>
+        <div class="accepted-stamp"><strong>ACCEPTED</strong><span>录用</span></div>
+        <div class="seal" aria-hidden="true">✓</div>
+      </div>
+      <div class="paper-foot"><span>EDITORIAL DECISION</span><b>ACCEPTED · 录用</b><span>最终版</span></div>
+    </article>
+    <div class="result-bar">
+      <div id="podium" aria-label="完赛前三名"></div>
+      <div class="actions">
+        <button class="sub" id="all">完整排名</button>
+        <button class="primary" id="again">返回大厅</button>
+      </div>
+    </div>
+  </section>
+</main>
+<dialog id="dialog" class="panel">
+  <div class="dialog-head"><h2 id="dialogtitle"></h2><button id="close" class="square" data-icon="close" aria-label="关闭"></button></div>
+  <div id="config" hidden>
+    <label>竞速时长<select id="seconds"><option value="20">20 秒 · 试玩</option><option value="60">1 分钟</option><option value="120">2 分钟</option><option value="180">3 分钟</option></select></label>
+    <p>三次淘汰均按累计次数检查。达标者继续，最终次数最高者获胜，同分时先达到者在前。</p>
+    <div id="thresholds"></div>
+    <p id="invalid" role="alert" hidden></p>
+    <label>扫码地址<select id="network"></select></label>
+    <a href="/play" target="_blank" rel="noopener">在本机打开玩家页试玩 ↗</a>
+    <button class="primary" id="save">保存设置</button>
+  </div>
+  <div id="apple" hidden>
+    <div id="install" hidden>
+      <p>仅限可信设备和网络。已有受信任证书的设备可直接跳到第二步。普通点按无需安装。</p>
+      <div class="pair">
+        <div><h3>① 扫码获取证书</h3><img id="rootQR" alt="下载本地证书"></div>
+        <div><h3>② Safari 扫码参赛</h3><img id="secureQR" alt="HTTPS 加入"></div>
+      </div>
+      <p>在 iPhone 设置的「已下载描述文件」中查看证书详情。核对名称和 SHA-256 指纹，完全一致再安装。</p>
+      <b id="issuer"></b><code id="fingerprint"></code>
+      <p>安装根证书会影响整台设备的信任设置。确认信任后，到「设置 → 通用 → 关于本机 → 证书信任设置」开启完全信任。赛后在「VPN 与设备管理」中移除该描述文件。</p>
+    </div>
+    <div id="trusted" hidden><img id="trustedQR" alt="HTTPS 加入"></div>
+    <p id="secureUrl"></p>
+    <p id="appleNote"></p>
+  </div>  <div id="qrlarge" hidden><img id="big" alt="加入游戏二维码"><p id="bigurl"></p></div>
+  <div id="list" hidden></div>
+  <div id="stop" hidden><p>当前成绩将清空，所有人返回大厅。</p><button id="reset" class="primary">确认结束</button></div>
+</dialog>
+<div id="offline" hidden>正在重连本机服务…</div>
+<div id="toast" role="status" hidden></div>
+</body></html>
+

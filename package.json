@@ -1,0 +1,16 @@
+{
+  "dependencies": {
+    "qrcode-generator": "^2.0.4",
+    "ws": "^8.23.2"
+  },
+  "name": "reviewer-party",
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

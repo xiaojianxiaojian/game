@@ -1,0 +1,42 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { spawn } from 'node:child_process';
+import { once } from 'node:events';
+import { WebSocket } from 'ws';
+import { createServer } from 'node:net';
+
+test('host control is local and same-origin, player cannot start or stop service', {timeout:8000}, async t => {
+  const probe=createServer();
+  probe.listen(0,'127.0.0.1');
+  await once(probe,'listening');
+  const {port}=probe.address();
+  await new Promise(resolve=>probe.close(resolve));
+  const env={...process.env,PORT:String(port),NO_LOCAL_TLS:'1',PUBLIC_URL:''};
+  const proc=spawn(process.execPath,['server.js'],{env,windowsHide:true});
+  t.after(()=>proc.kill());
+  await once(proc.stdout,'data');
+  const origin='http://127.0.0.1:'+port;
+  const base='ws://127.0.0.1:'+port;
+  const outsider=new WebSocket(base+'/host',{origin:'http://example.invalid'});
+  await once(outsider,'error');
+  assert.equal((await fetch(origin+'/game.js')).status,404);
+  assert.match(await (await fetch(origin+'/qr/0')).text(),/<svg/);
+  const ws=new WebSocket(base+'/player',{origin});
+  t.after(()=>ws.terminate());
+  await once(ws,'open');
+  ws.send(JSON.stringify({type:'join',name:'小明'}));
+  ws.send(JSON.stringify({type:'start'}));
+  ws.send(JSON.stringify({type:'shutdown'}));
+  let state;
+  do {state=JSON.parse((await once(ws,'message'))[0]);} while(state.type!=='state');
+  assert.equal(state.phase,'lobby');
+  assert.equal(state.me.name,'小明');
+  assert.ok(!state.board);
+  const shutdown=spawn(process.execPath,['server.js','--stop'],{env,windowsHide:true});
+  const closed=once(ws,'close');
+  const exit=once(proc,'exit');
+  assert.equal((await once(shutdown,'exit'))[0],0);
+  assert.equal((await closed)[0],4002);
+  assert.equal((await exit)[0],0);
+});
+

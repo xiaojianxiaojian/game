@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#100d31">
+<title>科研达人 · 论文接收结算页预览</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--ink:#100d31;--mint:#64fbc6;--gold:#ffda45;--muted:#c0b9ee;--paper:#fffaf0;--paper-ink:#2c2342;--red:#c92e50}
+html,body{width:100%;height:100%;margin:0}
+body{overflow:hidden;background:radial-gradient(ellipse at 14% 47%,#332363 0,transparent 38%),radial-gradient(ellipse at 84% 7%,#28194e 0,transparent 35%),var(--ink);color:white;font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif}
+.stars{position:fixed;inset:0;pointer-events:none;opacity:.5;background-image:radial-gradient(#ffffffb5 1px,transparent 1.5px),radial-gradient(#bba8ffad 1px,transparent 1.5px);background-position:13px 18px,48px 61px;background-size:89px 97px,137px 113px}
+.top{height:8.5vh;min-height:62px;padding:0 3.3vw;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #ffffff18;background:#100d3180}
+.brand{display:flex;align-items:center;gap:12px;font-weight:950;font-size:clamp(18px,1.45vw,27px);letter-spacing:.06em;text-shadow:0 3px #382966}
+.mark{width:36px;height:36px;border-radius:11px;display:grid;place-items:center;border:1px solid #8774cb;background:linear-gradient(145deg,#49347c,#211847);color:#ffe782;font-size:22px;box-shadow:inset 0 1px #ffffff55}
+.preview{padding:8px 14px;border:1px solid #65549c;border-radius:99px;background:#241b4a;color:#ddd5ff;font-size:clamp(11px,.8vw,15px);font-weight:800;letter-spacing:.08em}
+.main{width:min(93vw,1660px);height:91.5vh;max-height:1000px;margin:auto;display:grid;grid-template-columns:minmax(330px,.78fr) minmax(0,1.22fr);align-items:center;gap:3.2vw;padding:3vh 0 4vh}
+.winner{position:relative;min-height:68vh;display:flex;flex-direction:column;justify-content:center;padding:2.4vw 1.5vw 2vw 2.2vw}
+.winner:before{content:"";position:absolute;z-index:-1;inset:7% -4% 5% -2%;border:1px solid #8170b557;border-radius:26px;background:linear-gradient(145deg,#292054a8,#171237a6);box-shadow:0 16px 50px #07051755,inset 0 1px #ffffff16}
+.eyebrow{display:flex;align-items:center;gap:10px;color:#d9d0ff;font-size:clamp(11px,.82vw,15px);font-weight:900;letter-spacing:.18em;text-transform:uppercase}
+.eyebrow i{width:8px;height:8px;border-radius:50%;background:var(--mint);box-shadow:0 0 13px #64fbc6}
+.trophy{width:92px;height:92px;margin:3.2vh 0 1.5vh;display:grid;place-items:center;border:1px solid #a48642;border-radius:25px;background:linear-gradient(145deg,#5c471c,#2b2046);box-shadow:inset 0 2px #fff2b866,0 10px #0b0820,0 0 50px #ffda4526;color:#ffdf64;font-size:58px;transform:rotate(-4deg)}
+h1,h2,p{margin:0}
+.winner h1{font-size:clamp(31px,3vw,55px);line-height:1.08;font-weight:1000;letter-spacing:.02em;text-shadow:0 4px #15102e}
+.winner h1 span{display:block;margin-top:.13em;color:var(--gold);font-size:1.16em;overflow-wrap:anywhere}
+.subline{margin-top:1.35vh;color:#c9c0ec;font-size:clamp(13px,1vw,18px);font-weight:700;line-height:1.6}
+.score{display:flex;align-items:baseline;gap:12px;margin:2.2vh 0 1.55vh;padding-bottom:1.6vh;border-bottom:1px dashed #75699c}
+.score strong{color:var(--mint);font:950 clamp(54px,6.3vw,108px)/.92 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:-.09em;text-shadow:0 4px #176b62,0 0 30px #64fbc62b}
+.score span{color:#e4ddff;font-size:clamp(15px,1.4vw,25px);font-weight:850}
+.stats{display:flex;gap:10px;flex-wrap:wrap}
+.stat{padding:10px 14px;border:1px solid #514479;border-radius:9px;background:#14102f;color:#d3caf2;font-size:clamp(11px,.86vw,15px);font-weight:750}
+.stat b{color:#fff;margin-right:4px}
+.reviewer-note{position:relative;display:flex;align-items:center;gap:13px;margin-top:2.8vh;padding:12px 15px 12px 12px;border:1px solid #60518d;border-radius:13px;background:linear-gradient(110deg,#2c2357,#1d173e);box-shadow:0 6px #0b0820}
+.reviewer-note img{width:70px;height:70px;object-fit:contain;filter:drop-shadow(0 4px #110b2d)}
+.quote{min-width:0;color:#eee9ff;font-size:clamp(12px,.94vw,17px);font-weight:850;line-height:1.45}
+.quote small{display:block;margin-bottom:5px;color:#ff9dae;font-size:.72em;font-weight:950;letter-spacing:.12em}
+.quote em{display:block;margin-top:4px;color:var(--mint);font-size:.84em;font-style:normal}
+.paper-wrap{position:relative;display:grid;place-items:center;min-height:72vh;isolation:isolate}
+.paper-glow{position:absolute;z-index:-1;width:98%;height:86%;border-radius:50%;background:radial-gradient(ellipse,#ae82ff3d,transparent 66%);filter:blur(9px)}
+.paper{position:relative;width:min(100%,850px);min-height:min(73vh,690px);padding:clamp(22px,2.3vw,42px) clamp(24px,3vw,52px) 28px;border:1px solid #e2d7bb;border-radius:6px;background:linear-gradient(145deg,#fffdf7,#f3ead8);color:var(--paper-ink);box-shadow:0 20px 0 #4d387b,0 28px 50px #08061b9c,0 0 0 7px #231a4b,inset 0 0 0 1px #ffffff;transform:rotate(1deg);overflow:hidden}
+.paper:after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.14;background:repeating-linear-gradient(0deg,transparent 0 5px,#8c7752 6px,transparent 7px 12px);mix-blend-mode:multiply}
+.paper-top{position:relative;z-index:1;display:flex;justify-content:space-between;align-items:center;padding-bottom:14px;border-bottom:2px solid #46365e}
+.journal{font:900 clamp(10px,.77vw,14px)/1.2 Georgia,"Times New Roman",serif;letter-spacing:.12em;color:#403251}
+.paper-no{color:#78698a;font:800 11px ui-monospace,monospace;white-space:nowrap}
+.paper-label{position:relative;z-index:1;margin-top:22px;color:#8a7998;font-size:clamp(9px,.67vw,12px);font-weight:950;letter-spacing:.17em}
+.paper h2{position:relative;z-index:1;max-width:83%;margin:9px 0 8px;color:#211a31;font:900 clamp(24px,2.12vw,39px)/1.2 Georgia,"Songti SC","Noto Serif CJK SC",serif;letter-spacing:.01em}
+.authors{position:relative;z-index:1;color:#62556d;font-size:clamp(11px,.83vw,15px);font-weight:800}
+.abstract{position:relative;z-index:1;max-width:68%;margin-top:20px;padding:13px 15px;border-left:3px solid #8b77b6;background:#eee7f0;color:#51475a;font-size:clamp(11px,.83vw,15px);line-height:1.65}
+.abstract b{display:block;margin-bottom:4px;color:#3a2b50;font-size:.83em;letter-spacing:.1em}
+.manuscript-lines{position:relative;z-index:1;display:grid;gap:8px;margin-top:18px;opacity:.72}
+.manuscript-lines i{height:6px;border-radius:5px;background:#c9c0cd}.manuscript-lines i:nth-child(2){width:94%}.manuscript-lines i:nth-child(3){width:98%}.manuscript-lines i:nth-child(4){width:87%}.manuscript-lines i:nth-child(5){width:72%}
+.review-box{position:relative;z-index:1;max-width:68%;margin-top:18px;padding:12px 14px;border:1px solid #d9caaf;border-radius:5px;background:#fff8e9;color:#65576a;font-size:clamp(10px,.75vw,13px);line-height:1.55}
+.review-box b{display:block;margin-bottom:4px;color:#8d3150;font-size:.84em;letter-spacing:.1em}
+.review-box strong{color:#30233e}
+.accepted-stamp{position:absolute;z-index:3;right:6%;top:35%;width:clamp(145px,15vw,255px);height:clamp(145px,15vw,255px);display:grid;place-content:center;justify-items:center;border:clamp(5px,.6vw,10px) double var(--red);border-radius:50%;color:var(--red);text-align:center;transform:rotate(13deg);opacity:.94;mix-blend-mode:multiply;filter:drop-shadow(0 2px #6e1d35)}
+.accepted-stamp strong{font:1000 clamp(27px,3vw,51px)/1 Georgia,"Times New Roman",serif;letter-spacing:.05em}.accepted-stamp span{margin-top:8px;font-size:clamp(14px,1.2vw,21px);font-weight:1000;letter-spacing:.32em}
+.paper-foot{position:relative;z-index:1;display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:19px;padding-top:12px;border-top:1px solid #cfc4ae;color:#746982;font-size:clamp(9px,.65vw,12px);font-weight:850;letter-spacing:.09em}
+.paper-foot b{color:#7d3350;letter-spacing:.12em}
+.seal{position:absolute;right:17%;bottom:14%;z-index:2;width:50px;height:50px;display:grid;place-items:center;border:2px solid #b83a54;border-radius:50%;color:#b83a54;font-size:26px;font-weight:1000;transform:rotate(-9deg);opacity:.75}
+.confetti{position:fixed;z-index:4;inset:0;pointer-events:none;overflow:hidden}
+.confetti i{position:absolute;top:-8vh;width:8px;height:17px;border-radius:2px;background:var(--c);left:var(--x);animation:fall var(--d) linear infinite;animation-delay:var(--delay);opacity:.82}
+@keyframes fall{to{transform:translate3d(45px,115vh,0) rotate(700deg)}}
+.tag{position:fixed;right:13px;bottom:10px;padding:6px 9px;border:1px solid #695990;border-radius:7px;background:#100d31df;color:#bdb4e6;font-size:10px;font-weight:750}
+@media(max-width:950px){body{overflow:auto}.main{height:auto;min-height:calc(100vh - 62px);grid-template-columns:1fr;padding:5vh 0 8vh;gap:5vh}.winner{min-height:auto;padding:4vh 5vw}.winner:before{inset:0}.paper-wrap{min-height:65vh}.paper{min-height:62vh}.reviewer-note{max-width:540px}.paper h2{max-width:80%}}
+@media(max-width:560px){.top{padding:0 5vw}.main{width:90vw}.winner h1{font-size:34px}.trophy{width:72px;height:72px;font-size:46px}.paper-wrap{min-height:66vh}.paper{width:96%;min-height:62vh;padding:22px 20px}.paper h2{font-size:25px;max-width:82%}.abstract,.review-box{max-width:62%}.accepted-stamp{width:126px;height:126px;right:5%;top:39%;border-width:5px}.accepted-stamp strong{font-size:25px}.accepted-stamp span{font-size:12px}.reviewer-note img{width:58px;height:58px}}
+@media(prefers-reduced-motion:reduce){.confetti i{animation:none;display:none}}
+</style>
+</head>
+<body>
+<div class="stars" aria-hidden="true"></div>
+<header class="top"><div class="brand"><span class="mark">✎</span>疯狂的 Reviewer · 审稿人大作战</div><span class="preview">终局结算预览</span></header>
+<main class="main">
+  <section class="winner" aria-label="科研达人示意">
+    <div class="eyebrow"><i></i>FINAL RACE · WINNER</div>
+    <div class="trophy" aria-hidden="true">🏆</div>
+    <h1>科研达人<span>林同学</span></h1>
+    <p class="subline">顶住 Reviewer 2 的连环追问，以全场最高累计次数夺冠！</p>
+    <div class="score"><strong>168</strong><span>次 · 全场最高</span></div>
+    <div class="stats"><div class="stat"><b>10</b>人参赛</div><div class="stat"><b>3</b>轮审查</div><div class="stat"><b>01</b>冠军</div></div>
+    <div class="reviewer-note"><img src="../public/reviewer.png" alt="Reviewer 2"><div class="quote"><small>REVIEWER 2 · 最终意见</small>“我还有几个小意见……算了，这次确实写得不错。”<em>决定 · 接收这篇稿件 ✓</em></div></div>
+  </section>
+  <section class="paper-wrap" aria-label="论文接收示意图">
+    <div class="paper-glow"></div>
+    <article class="paper">
+      <div class="paper-top"><span class="journal">JOURNAL OF UNSTOPPABLE MOTION</span><span class="paper-no">稿件编号　R2-2026-001</span></div>
+      <p class="paper-label">RESEARCH ARTICLE · FINAL DECISION</p>
+      <h2>论持续改稿表现对 Reviewer 2 接收决定的影响</h2>
+      <p class="authors">林同学 · 科研达人　　投稿版本 3.0</p>
+      <div class="abstract"><b>摘要 · ABSTRACT</b>本研究记录了参赛者在高压审稿环境中的持续输出表现。结果显示，稳定节奏与顽强意志能够显著提升终审通过率，并最终推动 Reviewer 2 作出接收决定。</div>
+      <div class="manuscript-lines" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+      <div class="review-box"><b>终审评语　REVIEWER 2</b><strong>主要问题已充分回应。建议接收。</strong>　证据扎实，作者展现出了惊人的耐力。</div>
+      <div class="accepted-stamp"><strong>ACCEPTED</strong><span>录　用</span></div>
+      <div class="seal" aria-hidden="true">✓</div>
+      <div class="paper-foot"><span>EDITORIAL DECISION</span><b>ACCEPTED · 录用</b><span>最终版</span></div>
+    </article>
+  </section>
+</main>
+<div class="confetti" aria-hidden="true">
+  <i style="--x:7%;--c:#ffda45;--d:8s;--delay:-3s"></i><i style="--x:19%;--c:#64fbc6;--d:9s;--delay:-6s"></i><i style="--x:31%;--c:#b99bff;--d:7s;--delay:-4s"></i><i style="--x:47%;--c:#ff8b9d;--d:10s;--delay:-7s"></i><i style="--x:61%;--c:#ffda45;--d:8s;--delay:-2s"></i><i style="--x:74%;--c:#64fbc6;--d:9s;--delay:-5s"></i><i style="--x:89%;--c:#b99bff;--d:11s;--delay:-8s"></i><i style="--x:96%;--c:#ff8b9d;--d:8s;--delay:-4s"></i>
+</div>
+<div class="tag">示例数据 · 论文录用主题结算设计</div>
+</body>
+</html>
