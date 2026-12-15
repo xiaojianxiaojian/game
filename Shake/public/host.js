@@ -216,7 +216,12 @@ function lanes(s) {
   const rows=s.board.slice(0,pinned).concat(s.board.slice(pinned+page*rotating,pinned+(page+1)*rotating));
   $('leaders').classList.toggle('multi',pages>1);
   const limit=s.settings.limits[s.passed]||0;
-  const scale=Math.max(1,s.board[0].score,limit);
+  const leader=s.board.find(row=>row.rank===1);
+  const leaderScore=leader?.score||0;
+  const finalLimit=s.settings.limits.at(-1)||1;
+  const visibleEnd=82;
+  const visibleStart=12;
+  const leaderProgress=Math.min(visibleEnd,visibleStart+(visibleEnd-visibleStart)*leaderScore/finalLimit);
   const visible=new Set(rows.map(row=>row.name));
   for(const [name,el] of rowNodes){
     if(!visible.has(name)) {el.remove();rowNodes.delete(name);}
@@ -235,11 +240,11 @@ function lanes(s) {
     name.textContent=row.name;
     name.dataset.initial=[...row.name][0]||'·';
     name.title=row.name;
-    const progress=row.score/scale*100+'%';
+    const progress=(leaderScore?Math.min(100,row.score/leaderScore*leaderProgress):0)+'%';
     rail.firstChild.style.width=progress;
     rail.style.setProperty('--progress',progress);
     rail.lastChild.hidden=!limit;
-    rail.lastChild.style.left=limit/scale*100+'%';
+    rail.lastChild.style.left=(leaderScore?Math.min(100,limit/leaderScore*leaderProgress):visibleStart)+'%';
     score.textContent=row.score;
     badge.textContent=row.out?'淘汰':!row.online?'离线':!limit?'冲刺':row.score>=limit?'达标':'差 '+(limit-row.score);
     el.dataset.status=row.out?'out':!row.online?'offline':!limit?'sprint':row.score>=limit?'pass':'chase';

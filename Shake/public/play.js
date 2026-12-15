@@ -26,6 +26,26 @@ show('shakeJoin',motionAvailable);
 label('motionIntro',tip);
 label('motionNote',tip);
 $('name').value=playerName||'';
+function updateRunway(score,limits,passed) {
+  const track=$('scoreTrack'),runway=$('scoreRunway'),width=track.clientWidth;
+  if(!width) return;
+  const finalLimit=limits.at(-1)||1;
+  const start=Math.max(36,width*.12),end=width*.82,perPoint=(end-start)/finalLimit;
+  const walker=start+score*perPoint,reserve=width-end;
+  const runwayWidth=Math.max(width*.44,walker+reserve);
+  runway.style.width=runwayWidth+'px';
+  runway.style.setProperty('--walker-x',walker+'px');
+  runway.style.setProperty('--filled-width',walker+'px');
+  runway.querySelectorAll('.checkpoint-mark').forEach((mark,index)=>{
+    mark.style.left=(start+limits[index]*perPoint)+'px';
+    mark.classList.toggle('is-next',index===passed);
+    mark.classList.toggle('is-passed',index<passed);
+  });
+  track.scrollLeft=Math.max(0,walker-end);
+  track.setAttribute('aria-valuenow',score);
+  track.setAttribute('aria-valuemax',Math.max(finalLimit,score+Math.ceil(finalLimit*.1)));
+  track.setAttribute('aria-valuetext',score+' 次累计进度'+(limits[passed]?'，本关目标 '+limits[passed]+' 次':'，三关目标已完成'));
+}
 function disableJoin(value) {
   $('enter').disabled=$('shakeJoin').disabled=value;
 }
@@ -102,15 +122,9 @@ function render(s) {
     label('timer',ready?'准备':clockText(t));
     label('scoreTarget',limit?'/ '+limit+' 次':'全关达标');
     label('scoreCaption',limit?'本关目标':'三关已通');
-    label('scoreGap',limit?(gap?'还差 '+gap+' 次':'已达标 · 继续冲榜'):'最后冲刺 · 争夺第一');
-    const progress=limit?Math.min(100,score/limit*100):100;
-    $('scoreFill').style.width=progress+'%';
-    $('scoreTrack').style.setProperty('--progress',progress+'%');
-    $('scoreTrack').style.setProperty('--walker-position',(8+progress*.82)+'%');
+    label('scoreGap',limit?(gap?'还差 '+gap+' 次':'已达标 · 继续冲榜'):'最终目标达成 · 冲刺争第一');
+    updateRunway(score,s.settings.limits,s.passed);
     $('scorePanel').classList.toggle('is-ready',ready);
-    $('scoreTrack').setAttribute('aria-valuenow',Math.round(progress));
-    $('scoreTrack').setAttribute('aria-valuetext',limit?score+' / '+limit+' 次':'三关全通，最后冲刺');
-    show('scoreMarker',!!limit);
     label('question',s.question);
     label('cutHint',ready?'首关目标 '+s.settings.limits[0]+' 次':s.passed===3?'最后冲刺，争夺第一！':
       Math.ceil(s.until/1000)+' 秒后检查 · '+(gap>0?'还差 '+gap+' 次':'已达标，继续冲榜！'));

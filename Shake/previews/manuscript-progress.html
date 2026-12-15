@@ -18,12 +18,12 @@ body{min-height:100dvh;background:radial-gradient(ellipse at 50% 10%,#342465 0,t
 .scorehead,.scorefoot{display:flex;align-items:center;justify-content:space-between}.scorehead{color:#e4ddff;font-size:12px;font-weight:900}.live{display:flex;align-items:center;gap:6px;color:#a8ffe3;font-size:10px;font-weight:800}.live i{width:6px;height:6px;border-radius:50%;background:var(--mint);box-shadow:0 0 9px var(--mint)}
 .revision{display:flex;align-items:center;gap:6px;margin-top:9px;color:#c6bdf0;font-size:9px;font-weight:850;letter-spacing:.1em}.revision:before{content:"";width:15px;height:1px;background:#9785cf}.revision b{color:#fff0ae}
 .number{display:flex;align-items:baseline;gap:7px;margin:0 0 0}.number strong{color:var(--mint);font:950 clamp(58px,18vw,76px)/.95 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:-.09em;text-shadow:0 3px #167c69,0 0 22px #64fbc633}.number span{color:#d8d1f5;font-size:15px;font-weight:850}.number em{margin-left:auto;color:#b9b0df;font:750 13px ui-monospace,SFMono-Regular,Menlo,monospace;font-style:normal}
-.manuscript{--progress:71%;position:relative;height:104px;margin:9px 2px 10px}.paper{position:absolute;left:0;right:0;bottom:0;height:58px;overflow:hidden;border:1px solid #f9dfa0;border-radius:5px 9px 7px 5px;background:repeating-linear-gradient(to bottom,transparent 0 12px,#8e7bc02c 12px 13px),linear-gradient(135deg,#fff9e8,#fff1c8);box-shadow:0 4px #aa8652,0 7px 0 #3a2a5b,0 10px 18px #0a071d80;transform:skewY(-1.4deg)}
+.manuscript{position:relative;height:104px;margin:9px 2px 10px;overflow:hidden;border-radius:12px}.runway{position:relative;height:100%;transition:width .18s ease-out}.paper{position:absolute;left:0;right:auto;bottom:0;width:100%;height:58px;overflow:hidden;border:1px solid #f9dfa0;border-radius:8px 12px 11px 7px;background:repeating-linear-gradient(to bottom,transparent 0 12px,#8e7bc02c 12px 13px),linear-gradient(135deg,#fff9e8,#fff1c8);box-shadow:0 3px #aa8652,0 6px 0 #3a2a5b,0 10px 18px #0a071d80}
 .paper:before{content:"";position:absolute;inset:0 0 0 23px;border-left:1px solid #eaa5a855;background:linear-gradient(90deg,#fdd9d544,transparent 12%)}
-.paper-title{position:absolute;top:7px;left:31px;color:#50436b;font:800 7px/1.2 Georgia,serif;letter-spacing:.04em;white-space:nowrap}.paper-lines{position:absolute;inset:22px 9px 4px 31px;display:grid;grid-template-rows:repeat(3,1fr);gap:3px}.line{position:relative;overflow:hidden;border-radius:5px;background:#72648a20}.line:after{content:"";display:block;height:100%;width:var(--w);background:linear-gradient(90deg,#65539b,#594c83);border-radius:5px;transition:width .35s ease}.paper-progress{position:absolute;left:0;bottom:0;height:100%;width:var(--progress);background:#c7f7e0a8;mix-blend-mode:multiply;transition:width .35s ease}
-.writer{position:absolute;z-index:2;left:var(--walker-position,66%);top:0;width:76px;height:69px;transform:translateX(-50%);filter:drop-shadow(0 5px 4px #09061d80);transition:left .35s ease}.writer svg{width:100%;height:100%;overflow:visible;shape-rendering:crispEdges}.writer .typing-arm{transform-box:fill-box;transform-origin:top left;animation:scribble .16s ease-in-out infinite alternate}.writer .spark{animation:blink .48s steps(2,end) infinite alternate;transform-box:fill-box;transform-origin:center}.writer .spark:nth-child(2){animation-delay:.2s}@keyframes scribble{to{transform:rotate(-9deg) translate(2px,1px)}}@keyframes blink{to{opacity:.25;transform:scale(.72)}}
-.pen-trail{position:absolute;left:var(--walker-position,66%);top:49px;width:13px;height:2px;background:#65539b;transform:translateX(-29px) rotate(-13deg);box-shadow:-7px 4px 0 -0.3px #65539b;transition:left .35s ease}
-.meter{height:5px;margin:9px 2px 9px;position:relative;overflow:visible;border-radius:9px;background:#110e30;box-shadow:inset 0 2px 5px #08061a}.meter-fill{height:100%;width:var(--progress);border-radius:inherit;background:linear-gradient(90deg,#4ce3b8,#79ffd7);box-shadow:0 0 10px #64fbc655;transition:width .35s ease}.meter:after{content:"";position:absolute;top:-3px;bottom:-3px;right:0;width:2px;background:#fff2a6;box-shadow:0 0 6px #fff2a6}
+.paper-title{position:absolute;top:7px;left:31px;color:#50436b;font:800 7px/1.2 Georgia,serif;letter-spacing:.04em;white-space:nowrap}.paper-lines{position:absolute;inset:22px 9px 4px 31px;display:grid;grid-template-rows:repeat(3,1fr);gap:3px}.line{position:relative;overflow:hidden;border-radius:5px;background:#72648a20}.line:after{content:"";display:block;height:100%;width:var(--w);background:linear-gradient(90deg,#65539b,#594c83);border-radius:5px;transition:width .35s ease}.paper-progress{position:absolute;left:0;bottom:0;height:100%;width:var(--filled-width,0px);background:linear-gradient(90deg,#91d8b9a8,#c7f7e0aa);transition:width .18s ease}
+.checkpoint-mark{position:absolute;z-index:1;top:0;bottom:0;border-left:2px dashed #987f68a8}.checkpoint-mark:before{content:"";position:absolute;top:35px;left:-4px;width:6px;height:6px;border:1px solid #fff7db;border-radius:50%;background:#b29b7b;box-shadow:0 0 0 2px #fff7db55}.checkpoint-mark.is-next{border-color:#36a788}.checkpoint-mark.is-next:before{background:#48d8aa;box-shadow:0 0 0 2px #46d9a944,0 0 10px #46d9a9}.checkpoint-mark.is-passed{opacity:.38}
+.writer{position:absolute;z-index:2;left:var(--walker-x,18px);top:0;width:76px;height:69px;transform:translateX(-50%);filter:drop-shadow(0 5px 4px #09061d80);transition:left .18s ease}.writer svg{width:100%;height:100%;overflow:visible;shape-rendering:crispEdges}.writer .typing-arm{transform-box:fill-box;transform-origin:top left;animation:scribble .16s ease-in-out infinite alternate}.writer .spark{animation:blink .48s steps(2,end) infinite alternate;transform-box:fill-box;transform-origin:center}.writer .spark:nth-child(2){animation-delay:.2s}@keyframes scribble{to{transform:rotate(-9deg) translate(2px,1px)}}@keyframes blink{to{opacity:.25;transform:scale(.72)}}
+.pen-trail{position:absolute;left:var(--walker-x,18px);top:49px;width:13px;height:2px;background:#65539b;transform:translateX(-29px) rotate(-13deg);box-shadow:-7px 4px 0 -0.3px #65539b;transition:left .18s ease}
 .scorefoot{color:#bdb4e6;font-size:10px;font-weight:800}.scorefoot b{color:var(--gold);font-size:11px}.target{color:#958bbd;font-size:9px;font-weight:700}
 .checkpoint{padding:8px 10px;border:1px dashed #7262a5;border-radius:11px;text-align:center;color:#d9d1f6;background:#171238aa;font-size:10px;font-weight:750}.checkpoint b{color:var(--mint)}
 .action{margin-top:auto;min-height:clamp(104px,16vh,136px);width:100%;position:relative;overflow:hidden;border:0;border-radius:16px;background:linear-gradient(180deg,#ffe878,#ffc735);color:#321b32;box-shadow:inset 0 4px #fff5b0,0 6px #ea851b,0 9px 0 #100b29,0 0 0 2px #100b29;font:950 clamp(24px,7vw,30px)/1 system-ui,sans-serif;letter-spacing:.06em;text-shadow:0 1px #fff7bd}.action:before{content:"";position:absolute;inset:8px;border:1px solid #fff7bfaa;border-radius:11px;pointer-events:none}.bolt{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:#fff3a6aa;color:#a95126;font-size:21px}.caption{position:absolute;left:0;right:0;bottom:14px;color:#68412b;font-size:9px;font-weight:850;letter-spacing:.08em}.help{min-height:16px;margin:0;text-align:center;color:#d6cff4;font-size:10px;font-weight:650}.help b{color:var(--mint)}
@@ -42,7 +42,8 @@ body{min-height:100dvh;background:radial-gradient(ellipse at 50% 10%,#342465 0,t
     <div class="scorehead"><span>累计改稿</span><span class="live"><i></i>正在奋笔疾书</span></div>
     <div class="revision">MANUSCRIPT <b>REV. 02</b></div>
     <div class="number"><strong id="score">128</strong><span>次</span><em id="ratio">71%</em></div>
-    <div class="manuscript" id="manuscript" style="--progress:71%" role="progressbar" aria-label="本关稿件完成进度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="71">
+    <div class="manuscript" id="manuscript" role="progressbar" aria-label="累计改稿进度" aria-valuemin="0" aria-valuemax="180" aria-valuenow="128">
+      <div class="runway" id="runway">
       <div class="writer" aria-hidden="true">
         <svg viewBox="0 0 96 82" role="presentation">
           <path class="spark" d="M14 18h5v5h-5zM9 23h5v3H9z" fill="#ffda45"/>
@@ -57,20 +58,34 @@ body{min-height:100dvh;background:radial-gradient(ellipse at 50% 10%,#342465 0,t
         </svg>
       </div>
       <div class="pen-trail" aria-hidden="true"></div>
-      <div class="paper" aria-hidden="true"><div class="paper-title">论持续改稿表现对审稿意见的影响</div><div class="paper-lines"><i class="line" style="--w:86%"></i><i class="line" style="--w:72%"></i><i class="line" style="--w:94%"></i></div><div class="paper-progress"></div></div>
+      <div class="paper" aria-hidden="true"><div class="paper-title">论持续改稿表现对审稿意见的影响</div><div class="paper-lines"><i class="line" style="--w:86%"></i><i class="line" style="--w:72%"></i><i class="line" style="--w:94%"></i></div><div class="paper-progress"></div><i class="checkpoint-mark" data-checkpoint="0"></i><i class="checkpoint-mark" data-checkpoint="1"></i><i class="checkpoint-mark" data-checkpoint="2"></i></div>
+      </div>
     </div>
-    <div class="meter" aria-hidden="true"><div class="meter-fill"></div></div>
     <div class="scorefoot"><span class="target">本关目标　180 次</span><b id="gap">还差 52 次</b></div>
   </section>
   <div class="checkpoint">✦ 距离本关检查 <b>12 秒</b>　继续冲刺！</div>
   <button class="action" type="button"><span class="bolt">↯</span>　疯狂改稿<span class="caption">点按得分 · 也可摇一摇</span></button>
   <p class="help">快速连点按钮，或握稳手机 <b>摇一摇</b></p>
-  <section class="demo"><label for="demo">拖动查看不同进度 <output id="demoValue">71%</output></label><input id="demo" type="range" min="0" max="100" value="71" aria-label="预览不同进度"/></section>
+  <section class="demo"><label for="demo">拖动查看进度条延伸 <output id="demoValue">128 次</output></label><input id="demo" type="range" min="0" max="360" value="128" aria-label="预览不同累计分数"/></section>
 </main>
 <div class="preview-label">独立预览 · 示例分数</div>
 <script>
-const slider=document.querySelector('#demo'),manuscript=document.querySelector('#manuscript'),score=document.querySelector('#score'),ratio=document.querySelector('#ratio'),gap=document.querySelector('#gap'),out=document.querySelector('#demoValue');
-slider.addEventListener('input',()=>{const p=Number(slider.value),n=Math.round(180*p/100);manuscript.style.setProperty('--progress',p+'%');manuscript.style.setProperty('--walker-position',(8+p*.82)+'%');manuscript.setAttribute('aria-valuenow',p);score.textContent=n;ratio.textContent=p+'%';gap.textContent=p>=100?'本关达标 · 继续冲榜':'还差 '+(180-n)+' 次';out.textContent=p+'%';});
+const slider=document.querySelector('#demo'),track=document.querySelector('#manuscript'),runway=document.querySelector('#runway'),score=document.querySelector('#score'),ratio=document.querySelector('#ratio'),gap=document.querySelector('#gap'),out=document.querySelector('#demoValue'),target=document.querySelector('.target'),limits=[60,120,180];
+function renderDemo(){
+  const n=Number(slider.value),width=track.clientWidth,end=width*.82,start=Math.max(36,width*.12),perPoint=(end-start)/limits[2],walker=start+n*perPoint,reserve=width-end;
+  runway.style.width=Math.max(width*.44,walker+reserve)+'px';
+  runway.style.setProperty('--walker-x',walker+'px');
+  runway.style.setProperty('--filled-width',walker+'px');
+  runway.querySelectorAll('.checkpoint-mark').forEach((mark,index)=>{mark.style.left=(start+limits[index]*perPoint)+'px';mark.classList.toggle('is-next',n<limits[index]&&(index===0||n>=limits[index-1]));mark.classList.toggle('is-passed',n>=limits[index]);});
+  track.scrollLeft=Math.max(0,walker-end);
+  const passed=limits.findIndex(value=>n<value),next=passed<0?limits[2]:limits[passed];
+  track.setAttribute('aria-valuenow',n);track.setAttribute('aria-valuemax',Math.max(limits[2],n+18));
+  score.textContent=n;ratio.textContent=n<=limits[2]?Math.round(n/limits[2]*100)+'%':'+'+(n-limits[2])+' 次';
+  target.textContent='本关目标　'+next+' 次';
+  gap.textContent=passed<0?'最终目标达成 · 冲刺争第一':'还差 '+Math.max(0,next-n)+' 次';
+  out.textContent=n+' 次';
+}
+slider.addEventListener('input',renderDemo);window.addEventListener('resize',renderDemo);renderDemo();
 </script>
 </body>
 </html>
