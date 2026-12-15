@@ -12,11 +12,12 @@ function start(names=['甲','乙'],settings) {
 
 test('lobby validates names, settings and late arrivals',()=>{
   const g=new Game();
+  assert.deepEqual(g.settings,{seconds:60,limits:[30,60,90]});
   g.control('start',null,0);
   assert.equal(g.phase,'lobby');
   for (const limits of [[10,5,15],[1,2],[1,1,2],[0,2,3],[10,20,3000],[1,5.5,6]])
     g.control('settings',{seconds:20,limits},0);
-  assert.deepEqual(g.settings,{seconds:120,limits:[60,120,180]});
+  assert.deepEqual(g.settings,{seconds:60,limits:[30,60,90]});
   assert.throws(()=>g.join('    ',null,{}));
   const a=g.join('Ada',null,{});
   assert.throws(()=>g.join(' ada ',null,{}));
@@ -26,11 +27,11 @@ test('lobby validates names, settings and late arrivals',()=>{
   assert.deepEqual(g.present(),[a]);
   assert.throws(()=>g.join('B',b.token,{}));
   g.control('settings',{seconds:20,limits:[1,2,3]},100);
-  assert.equal(g.settings.seconds,120);
+  assert.equal(g.settings.seconds,60);
 });
 
-test('default two minutes, three strict cutoffs, no extra points after finish',()=>{
-  const {g,players:[a,b,c,d]}=start(['甲','乙','丙','丁']);
+test('configured two minutes, three strict cutoffs, no extra points after finish',()=>{
+  const {g,players:[a,b,c,d]}=start(['甲','乙','丙','丁'],{seconds:120,limits:[60,120,180]});
   assert.equal(g.hit(a,2999),false);
   for(let i=0;i<240;i++){
     const t=3000+i*500;

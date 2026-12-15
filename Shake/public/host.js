@@ -1,82 +1,44 @@
 let state, addresses, audio, previousTotal = 0;
-let musicBus, musicTimer, musicNoise, musicTheme=null, musicSound=null, musicConnected=false, musicStep=0, nextMusicTime=0;
+let musicBus, musicElement, musicTheme=null, musicSound=null, musicConnected=false, musicStopTimer=null;
 let sound = localStorage.muted !== 'yes';
-const midi = note => 440*Math.pow(2,(note-69)/12);
-function musicTone(freq,at,duration,wave='triangle',volume=.045,slide) {
-  const osc=audio.createOscillator(),gain=audio.createGain();
-  osc.type=wave;
-  osc.frequency.setValueAtTime(freq,at);
-  if(slide) osc.frequency.exponentialRampToValueAtTime(slide,at+duration*.72);
-  gain.gain.setValueAtTime(.0001,at);
-  gain.gain.exponentialRampToValueAtTime(volume,at+.018);
-  gain.gain.exponentialRampToValueAtTime(.0001,at+duration);
-  osc.connect(gain).connect(musicBus);
-  osc.start(at);osc.stop(at+duration+.025);
-}
-function musicKick(at) {
-  musicTone(145,at,.17,'sine',.15,48);
-}
-function musicHat(at,volume=.018) {
-  if(!musicNoise){
-    musicNoise=audio.createBuffer(1,audio.sampleRate,audio.sampleRate);
-    const data=musicNoise.getChannelData(0);
-    for(let i=0;i<data.length;i++) data[i]=Math.random()*2-1;
+function ensureMusic() {
+  if(!audio) return false;
+  if(!musicElement){
+    musicElement=new Audio('/racing-music.mp3');
+    musicElement.loop=true;
+    musicElement.preload='auto';
+    musicElement.preservesPitch=true;
   }
-  const source=audio.createBufferSource(),filter=audio.createBiquadFilter(),gain=audio.createGain();
-  source.buffer=musicNoise;
-  filter.type='highpass';filter.frequency.value=7200;
-  gain.gain.setValueAtTime(volume,at);
-  gain.gain.exponentialRampToValueAtTime(.0001,at+.045);
-  source.connect(filter).connect(gain).connect(musicBus);
-  source.start(at,0,.05);
-}
-function musicStepAt(theme,step,at) {
-  if(theme==='calm'){
-    const roots=[53,50,46,48],melody=[65,69,72,76,72,69,67,69,65,69,72,77,76,72,69,67];
-    if(step%4===0){
-      const root=roots[Math.floor(step/4)%roots.length];
-      [root,root+7,root+12].forEach((note,i)=>musicTone(midi(note),at,1.12,'sine',[.016,.012,.009][i]));
-    }
-    if(melody[step]) musicTone(midi(melody[step]),at,.24,'triangle',.038);
-    if(step%2===0) musicTone(midi(roots[Math.floor(step/4)%4]-12),at,.38,'sine',.025);
-    return;
+  musicBus??=audio.createGain();
+  if(!musicConnected){
+    musicBus.gain.value=0;
+    audio.createMediaElementSource(musicElement).connect(musicBus).connect(audio.destination);
+    musicConnected=true;
   }
-  const roots=[50,53,46,48],lead=[74,77,81,77,74,77,84,81,79,77,81,84,81,77,74,72];
-  if(step%4===0){
-    const root=roots[Math.floor(step/4)%roots.length];
-    musicKick(at);
-    musicTone(midi(root-12),at,.24,'sawtooth',.055,midi(root-19));
-  }
-  if(step%8===4) musicHat(at,.045);
-  musicTone(midi(lead[step]),at,.095,step%4===2?'square':'triangle',.034);
-  if(step%2===0&&step%8!==4) musicHat(at,step%4===0?.02:.012);
-}
-function scheduleMusic() {
-  if(!audio||!musicBus||!sound||audio.state!=='running'||!['calm','race'].includes(musicTheme)) return;
-  const stepDuration=musicTheme==='calm'?60/84/2:60/140/4;
-  while(nextMusicTime<audio.currentTime+.22){
-    musicStepAt(musicTheme,musicStep,nextMusicTime);
-    nextMusicTime+=stepDuration;
-    musicStep=(musicStep+1)%16;
-  }
+  return true;
 }
 function syncMusic() {
-  if(!audio) return;
-  musicBus??=audio.createGain();
-  if(!musicConnected){musicBus.gain.value=0;musicBus.connect(audio.destination);musicConnected=true;}
-  const theme=!state||state.phase==='lobby'?'calm':state.phase==='end'?'off':'race';
+  if(!ensureMusic()) return;
+  const theme=!state||state.phase==='lobby'||state.phase==='ready'?'lobby':state.phase==='end'?'off':state.passed>=3?'sprint':'level'+(state.passed+1);
+  const speed={lobby:1,level1:1.1,level2:1.2,level3:1.3,sprint:1.4,off:1}[theme];
   const changed=theme!==musicTheme, soundChanged=sound!==musicSound;
-  if(changed){musicTheme=theme;musicStep=0;nextMusicTime=audio.currentTime+.04;}
+  if(changed){
+    if(theme==='lobby'&&musicTheme==='off') musicElement.currentTime=0;
+    musicTheme=theme;
+    musicElement.playbackRate=speed;
+  }
   if(changed||soundChanged){
     musicBus.gain.cancelScheduledValues(audio.currentTime);
-    musicBus.gain.setTargetAtTime(sound && theme!=='off' ? 0.42 : 0,audio.currentTime,.32);
+    musicBus.gain.setTargetAtTime(sound&&theme!=='off'?0.42:0,audio.currentTime,theme==='off'?0.12:0.32);
     musicSound=sound;
   }
-  if(!sound||theme==='off'||audio.state!=='running'){
-    clearInterval(musicTimer);musicTimer=null;return;
+  if(theme==='off'){
+    if(!musicStopTimer) musicStopTimer=setTimeout(()=>{musicElement.pause();musicStopTimer=null;},700);
+    return;
   }
-  if(!musicTimer) musicTimer=setInterval(scheduleMusic,45);
-  scheduleMusic();
+  clearTimeout(musicStopTimer);musicStopTimer=null;
+  musicElement.playbackRate=speed;
+  if(sound) musicElement.play().catch(()=>{});
 }
 function soundIcon() {
   $('sound').innerHTML = icon(sound ? 'sound' : 'mute');
@@ -98,6 +60,8 @@ soundIcon();
 document.addEventListener('pointerdown',() => {
   if (window.AudioContext) {
     audio ??= new AudioContext();
+    ensureMusic();
+    if(sound&&state?.phase!=='end') musicElement.play().catch(()=>{});
     audio.resume().then(syncMusic).catch(()=>{});
   }
 });

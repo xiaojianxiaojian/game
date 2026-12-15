@@ -59,7 +59,7 @@ const assets = new Map();
 for (const [file, mime] of Object.entries({
   'host.html':'text/html','play.html':'text/html','style.css':'text/css',
   'common.js':'text/javascript','host.js':'text/javascript','play.js':'text/javascript',
-  'reviewer.png':'image/png','icon.svg':'image/svg+xml'
+  'reviewer.png':'image/png','icon.svg':'image/svg+xml','racing-music.mp3':'audio/mpeg'
 })) assets.set('/'+file, {body:readFileSync(new URL('public/' + file, import.meta.url)),mime});
 const root = tls?.root;
 if (root) assets.set('/reviewer.cer',{body:root.raw,mime:'application/x-x509-ca-cert'});

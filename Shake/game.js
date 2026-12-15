@@ -14,7 +14,7 @@ export class Game {
   deadline = 0;
   total = 0;
   passed = 0;
-  settings = { seconds:120, limits:[60,120,180] };
+  settings = { seconds:60, limits:[30,60,90] };
 
   join(name, token, socket) {
     let p = this.players.get(token);
