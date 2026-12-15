@@ -105,6 +105,9 @@ function render(s) {
     label('scoreGap',limit?(gap?'还差 '+gap+' 次':'已达标 · 继续冲榜'):'最后冲刺 · 争夺第一');
     const progress=limit?Math.min(100,score/limit*100):100;
     $('scoreFill').style.width=progress+'%';
+    $('scoreTrack').style.setProperty('--progress',progress+'%');
+    $('scoreTrack').style.setProperty('--walker-position',(8+progress*.82)+'%');
+    $('scorePanel').classList.toggle('is-ready',ready);
     $('scoreTrack').setAttribute('aria-valuenow',Math.round(progress));
     $('scoreTrack').setAttribute('aria-valuetext',limit?score+' / '+limit+' 次':'三关全通，最后冲刺');
     show('scoreMarker',!!limit);

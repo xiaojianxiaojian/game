@@ -262,7 +262,7 @@ function lanes(s) {
     if(!el){
       el=document.createElement('div');
       el.className='lane';
-      el.innerHTML='<b></b><span></span><div class="rail"><i></i><em></em></div><strong></strong><small></small>';
+      el.innerHTML='<b></b><span></span><div class="rail"><i></i><span class="scribe" aria-hidden="true"><svg viewBox="0 0 48 52" role="presentation"><path d="M7 43h35v4H7z" fill="#33264d"/><path d="M10 38h29v5H10z" fill="#fff0c8"/><path d="M13 35h23v3H13z" fill="#e5d4a8"/><path d="M7 33h12v7H7z" fill="#f8f2dc"/><path d="M13 15h18v18H13z" fill="#f1bb91"/><path d="M10 15h4V8h17v4h4v11h-4v-4h-4v-5H17v5h-3v4h-4z" fill="#30204d"/><path d="M16 18h6v5h-6zM25 18h6v5h-6z" fill="#fff6df"/><path d="M21 20h5v2h-5zM18 20h3v2h-3zM26 20h3v2h-3z" fill="#30294d"/><path d="M20 26h6v2h-6z" fill="#a45069"/><path d="M10 28h22v9H10z" fill="#7868a9"/><g class="arm"><path d="M27 28h5v4h-5zM31 30h5v3h-5z" fill="#f1bb91"/><path d="M35 31l8-9 2 2-8 10z" fill="#ffda45"/><path d="M43 22l2-3 1 4-2 2z" fill="#d8d5ec"/></g><path d="M3 45h42v3H3z" fill="#22183d"/><path d="M8 49h32v2H8z" fill="#8d6fd1"/></svg></span><em></em></div><strong></strong><small></small>';
       rowNodes.set(row.name,el);
     }
     if($('leaders').children[i]!==el) $('leaders').insertBefore(el,$('leaders').children[i]||null);
@@ -271,7 +271,9 @@ function lanes(s) {
     name.textContent=row.name;
     name.dataset.initial=[...row.name][0]||'·';
     name.title=row.name;
-    rail.firstChild.style.width=(row.score/scale*100)+'%';
+    const progress=row.score/scale*100+'%';
+    rail.firstChild.style.width=progress;
+    rail.style.setProperty('--progress',progress);
     rail.lastChild.hidden=!limit;
     rail.lastChild.style.left=limit/scale*100+'%';
     score.textContent=row.score;

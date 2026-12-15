@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#100d31">
+<title>投屏页 · 稿件进度竞速榜预览</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--ink:#100d31;--panel:#211949;--mint:#64fbc6;--gold:#ffda45;--muted:#c0b9ee;--edge:#625393}
+body{margin:0;min-width:900px;min-height:100vh;background:radial-gradient(ellipse at 35% 38%,#2c1e5b 0,transparent 46%),radial-gradient(ellipse at 86% 3%,#24184e 0,transparent 43%),var(--ink);color:#fff;font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;overflow:hidden}
+.top{height:8.2vh;min-height:66px;padding:0 3.2vw;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #ffffff14;background:#100d3190}
+.brand{display:flex;align-items:center;gap:12px;font-size:clamp(19px,1.55vw,30px);font-weight:950;letter-spacing:.06em;text-shadow:0 3px #382966}
+.mark{width:36px;height:36px;border-radius:11px;display:grid;place-items:center;border:1px solid #8774cb;background:linear-gradient(145deg,#49347c,#211847);color:#ffe782;font-size:22px;box-shadow:inset 0 1px #ffffff55}
+.head-right{display:flex;align-items:center;gap:22px;color:#d7d1fa;font-size:clamp(13px,.92vw,18px);font-weight:750}
+.net{display:flex;align-items:center;gap:9px}.net i{width:9px;height:9px;border-radius:50%;background:var(--mint);box-shadow:0 0 11px #64fbc6aa}
+.round-pill{padding:8px 15px;border:1px solid #65549c;border-radius:99px;background:#241b4a;color:#ffe98b}
+.main{height:91.8vh;max-height:1000px;min-height:700px;padding:2vh 3.2vw 3vh;display:grid;grid-template-columns:minmax(270px,26%) minmax(0,1fr);gap:2.2vw}
+.arena{min-height:0;display:flex;flex-direction:column;align-items:stretch;justify-content:center;gap:1.8vh;text-align:center}
+.arena-head{display:flex;justify-content:space-between;align-items:center;color:#bcb2e9;font-size:clamp(12px,.83vw,16px);font-weight:750;letter-spacing:.06em}
+.timer{font:950 clamp(32px,3vw,58px)/1 ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--gold);text-shadow:0 3px #9d4c3a,0 0 22px #ffda4540}
+.speech{position:relative;padding:1.35vh 1vw 1.5vh;background:#fff8ed;border:3px solid #171133;border-radius:16px;box-shadow:0 7px #927bd4;color:#100d31}
+.speech small{color:#c53158;letter-spacing:.12em;font-weight:1000;font-size:clamp(10px,.72vw,14px)}
+.speech h1{margin:.55vh 0 0;font-size:clamp(20px,1.7vw,32px);line-height:1.25;font-weight:950}
+.boss-wrap{height:34vh;max-height:370px;min-height:235px;display:grid;place-items:center;position:relative}
+.boss-wrap:before{content:"";position:absolute;width:92%;height:90%;border-radius:50%;background:radial-gradient(ellipse,#bb77ff54,transparent 68%)}
+.boss{position:relative;height:100%;max-width:100%;object-fit:contain;filter:drop-shadow(0 9px 0 #160e37)}
+.gates{display:grid;gap:8px;text-align:left}
+.gate{display:flex;align-items:center;gap:10px;padding:9px 12px;border:1px solid #574782;border-radius:9px;background:#201944;color:#bdb3e9;font-size:clamp(11px,.8vw,15px);font-weight:750}
+.gate b{margin-left:auto;color:#e4ddff;font:850 1.05em ui-monospace,SFMono-Regular,Menlo,monospace}
+.gate.done{border-color:#388f81;color:var(--mint);background:#102f3a}
+.gate.current{border-color:#c4a845;color:#ffe58b;background:#33284a;box-shadow:inset 3px 0 #ffda45}
+.gate i{font-style:normal;color:#8b7abf}
+.scoreboard{min-width:0;min-height:0;padding:1.6vh 1.45vw 1.25vh;border:2px solid #65549b;border-radius:18px;background:linear-gradient(145deg,#261e51f5,#19143af7 74%);box-shadow:0 8px 0 #0a0821,inset 0 1px #ffffff19,0 22px 55px #0705188f;display:flex;flex-direction:column}
+.board-head{display:flex;align-items:center;justify-content:space-between;gap:20px}
+.title{display:flex;align-items:center;gap:12px;margin:0;color:var(--gold);font-size:clamp(24px,2vw,38px);font-weight:950;letter-spacing:.035em;text-shadow:0 2px #100d31}
+.cup{width:38px;height:38px;border-radius:11px;display:grid;place-items:center;background:#493612;color:#ffe36f;font-size:22px;box-shadow:inset 0 1px #fff5b7}
+.live-count{color:#d5cff2;font-size:clamp(14px,1vw,19px);font-weight:750;white-space:nowrap}
+.live-count strong{margin-right:5px;color:var(--mint);font-size:1.35em}
+.objective{margin:1.15vh 0 1.2vh;padding:1.05vh 1vw;display:flex;align-items:center;justify-content:space-between;gap:18px;border:1px solid #514479;border-radius:10px;background:#13102f;color:#d8d1f5;font-size:clamp(13px,.95vw,18px);font-weight:750}
+.objective strong{color:#fff;font-size:1.1em}.objective .target{color:var(--mint)}.objective .clock{color:var(--gold)}
+.cols,.row{display:grid;grid-template-columns:3.8vw minmax(130px,18%) minmax(180px,1fr) minmax(70px,6.1vw) minmax(82px,7.3vw);align-items:center;column-gap:1vw}
+.cols{padding:0 .7vw .7vh;color:#9489bd;font-size:clamp(10px,.72vw,14px);font-weight:850;letter-spacing:.08em;text-transform:uppercase}
+.rows{flex:1;min-height:0;display:flex;flex-direction:column;gap:.55vh}
+.row{flex:1;min-height:0;padding:.45vh .7vw;border:1px solid #4c4076;border-radius:10px;background:linear-gradient(90deg,#ffffff08,#100d3110);font-weight:800;--tone:#a48aff;--wash:#a48aff14}
+.row:first-child{border-color:#8e7538;background:linear-gradient(90deg,#ffda4512,#ffffff07)}
+.row:nth-child(2){border-color:#63758e}.row:nth-child(3){border-color:#8e6346}
+.rank{color:var(--tone);font:950 clamp(18px,1.42vw,27px)/1 ui-monospace,SFMono-Regular,Menlo,monospace;text-align:center}
+.player{min-width:0;display:flex;align-items:center;gap:9px;font-size:clamp(14px,1.13vw,22px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.avatar{flex:0 0 29px;width:29px;height:29px;border-radius:9px;display:grid;place-items:center;background:var(--wash);border:1px solid color-mix(in srgb,var(--tone) 64%,transparent);color:var(--tone);font-size:13px}
+.track{height:clamp(26px,3vh,32px);position:relative;border:1px solid #e4ca8e;border-radius:5px;background:repeating-linear-gradient(to bottom,#fff9e6 0 7px,#b6a4c7 7.5px 8px);box-shadow:0 3px #947345,inset 0 1px #fff;overflow:visible}
+.track:before{content:"";position:absolute;z-index:1;top:0;bottom:0;left:7%;border-left:1px solid #e9919b88}
+.fill{height:100%;width:var(--progress);border-radius:4px 0 0 4px;background:linear-gradient(90deg,#74e9c0a8,#a1f1c9a8);box-shadow:inset 0 1px #ffffff88;position:relative;z-index:1;mix-blend-mode:multiply}
+.scribe{position:absolute;z-index:3;left:var(--progress);top:-17px;width:39px;height:42px;transform:translateX(-50%);filter:drop-shadow(0 3px 2px #120c2b66);transition:left .3s ease}
+.scribe svg{width:100%;height:100%;overflow:visible;shape-rendering:crispEdges}
+.scribe .arm{transform-box:fill-box;transform-origin:top left;animation:scribble .16s ease-in-out infinite alternate}
+@keyframes scribble{to{transform:rotate(-10deg) translate(2px,1px)}}
+.marker{position:absolute;z-index:2;left:71.4%;top:-5px;bottom:-5px;width:3px;border-radius:2px;background:#fff2a6;box-shadow:0 0 0 1px #473c76,0 0 8px #fff2a6}
+.score{color:#fff;text-align:right;font:950 clamp(20px,1.52vw,29px)/1 ui-monospace,SFMono-Regular,Menlo,monospace;white-space:nowrap;text-shadow:0 2px #0b0824}
+.status{justify-self:end;min-width:clamp(75px,6.5vw,112px);padding:.6vh .55vw;border:1px solid #74658e;border-radius:7px;background:#2b2348;color:#e0d8f7;text-align:center;font-size:clamp(10px,.76vw,15px);font-weight:850;white-space:nowrap}
+.row[data-place="1"]{--tone:#ffdb4c;--wash:#ffdb4c22}.row[data-place="2"]{--tone:#c4dfff;--wash:#c4dfff19}.row[data-place="3"]{--tone:#ff9a65;--wash:#ff9a651c}
+.row.pass{--tone:#64fbc6;--wash:#64fbc61c}.row.out{--tone:#958aa9;--wash:#958aa91c;opacity:.68}.row.out .fill{filter:grayscale(1)}.row.out .status{color:#ff9daf;border-color:#83516c;background:#311a36}
+.row.pass .status{color:var(--mint);border-color:#398c77;background:#123b3b}.row.offline .player:after{content:"离线";font-size:.62em;color:#ff9daf}
+.legend{display:flex;align-items:center;justify-content:space-between;margin-top:1.1vh;padding:0 .2vw;color:#aaa0ce;font-size:clamp(10px,.73vw,14px);font-weight:700}
+.legend-left{display:flex;align-items:center;gap:9px}.legend-line{width:3px;height:15px;border-radius:2px;background:#fff2a6;box-shadow:0 0 6px #fff2a6}.legend em{font-style:normal;color:#d8d1f5}.paging{color:#d4cafa}
+.preview-tag{position:fixed;right:12px;bottom:8px;padding:5px 8px;border:1px solid #695990;border-radius:7px;background:#100d31df;color:#bdb4e6;font-size:10px}
+@media(max-height:760px){.main{min-height:620px;padding-top:1vh;padding-bottom:1vh}.arena{gap:1vh}.boss-wrap{height:29vh;min-height:190px}.scoreboard{padding-top:1vh;padding-bottom:.8vh}.objective{margin:.7vh 0;padding:.7vh .8vw}.rows{gap:.35vh}.row{padding:.25vh .6vw}.legend{margin-top:.7vh}}
+@media(max-width:760px){
+ body{min-width:0;min-height:100vh;overflow:auto}
+ .top{height:auto;min-height:58px;padding:8px 16px}
+ .head-right .net{display:none}
+ .main{height:auto;max-height:none;min-height:0;padding:14px 14px 30px;display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
+ .arena{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;justify-content:initial;gap:8px;text-align:center}
+ .arena-head{grid-column:1/-1}
+ .timer{grid-column:1;grid-row:2}
+ .speech{grid-column:2;grid-row:2;padding:10px 8px}
+ .speech h1{font-size:18px}
+ .boss-wrap{grid-column:1;grid-row:3;height:145px;max-height:145px;min-height:0}
+ .gates{grid-column:2;grid-row:3;gap:6px}
+ .gate{padding:8px 6px;gap:5px;font-size:10px}
+ .scoreboard{min-height:0;padding:12px 10px;border-radius:14px}
+ .title{font-size:21px;gap:7px}.cup{width:30px;height:30px;font-size:17px}
+ .live-count{font-size:11px}.objective{margin:8px 0;padding:8px;gap:6px;font-size:10px;flex-wrap:wrap}
+ .cols,.row{grid-template-columns:28px minmax(66px,18%) minmax(0,1fr) 42px 64px;column-gap:5px}
+ .cols{padding:0 4px 5px;font-size:8px;letter-spacing:0}
+ .rows{flex:none;gap:5px}
+ .row{min-height:38px;padding:4px;border-radius:7px}
+ .rank{font-size:14px}.player{gap:4px;font-size:11px}.avatar{flex-basis:22px;width:22px;height:22px;border-radius:6px;font-size:10px}
+ .track{height:23px;border-radius:4px}.score{font-size:15px}.status{min-width:0;padding:4px 2px;font-size:8px;border-radius:5px}
+ .scribe{top:-12px;width:31px;height:34px}
+ .legend{margin-top:8px;font-size:8px;gap:6px}.legend-left{gap:5px}.legend-line{height:11px}
+ .preview-tag{position:static;display:table;margin:0 14px 10px auto}
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="brand"><span class="mark">✎</span>审稿人大作战</div>
+  <div class="head-right"><span class="round-pill">第 2 关 · 比赛进行中</span><span class="net"><i></i>局域网在线</span></div>
+</header>
+<main class="main">
+  <section class="arena" aria-label="当前比赛关卡">
+    <div class="arena-head"><span>REVIEWER 2</span><span>检查倒计时</span></div>
+    <div class="timer">01:16</div>
+    <div class="speech"><small>编辑意见 #02</small><h1>请把这段改得更有说服力！</h1></div>
+    <div class="boss-wrap"><img class="boss" src="../public/reviewer.png" alt="Reviewer 2"></div>
+    <div class="gates">
+      <div class="gate done"><span>✓</span><span>第 1 次检查</span><b>60 <i>次</i></b></div>
+      <div class="gate current"><span>▶</span><span>本关目标</span><b>120 <i>次</i></b></div>
+      <div class="gate"><span>3</span><span>最后检查</span><b>180 <i>次</i></b></div>
+    </div>
+  </section>
+  <section class="scoreboard" aria-label="十人实时竞速榜">
+    <div class="board-head"><h1 class="title"><span class="cup">🏆</span>实时竞速榜</h1><div class="live-count"><strong>9 / 10</strong>人仍在比赛</div></div>
+    <div class="objective"><span>第 2 关累计目标 <strong class="target">120 次</strong></span><span>淘汰检查 <strong class="clock">16 秒后</strong></span><span>稿纸与小人随实时成绩推进</span></div>
+    <div class="cols"><span>名次</span><span>玩家</span><span>实时改稿进度 <small>｜</small> 白线为本关目标</span><span style="text-align:right">累计次数</span><span style="text-align:right">状态</span></div>
+    <div class="rows">
+      <div class="row" data-place="1" style="--progress:100%"><span class="rank">01</span><span class="player"><i class="avatar">林</i>林同学</span><div class="track"><div class="fill"></div><span class="scribe" aria-hidden="true"><svg viewBox="0 0 48 52" role="presentation"><path d="M7 43h35v4H7z" fill="#33264d"/><path d="M10 38h29v5H10z" fill="#fff0c8"/><path d="M13 35h23v3H13z" fill="#e5d4a8"/><path d="M7 33h12v7H7z" fill="#f8f2dc"/><path d="M13 15h18v18H13z" fill="#f1bb91"/><path d="M10 15h4V8h17v4h4v11h-4v-4h-4v-5H17v5h-3v4h-4z" fill="#30204d"/><path d="M16 18h6v5h-6zM25 18h6v5h-6z" fill="#fff6df"/><path d="M21 20h5v2h-5zM18 20h3v2h-3zM26 20h3v2h-3z" fill="#30294d"/><path d="M20 26h6v2h-6z" fill="#a45069"/><path d="M10 28h22v9H10z" fill="#7868a9"/><g class="arm"><path d="M27 28h5v4h-5zM31 30h5v3h-5z" fill="#f1bb91"/><path d="M35 31l8-9 2 2-8 10z" fill="#ffda45"/><path d="M43 22l2-3 1 4-2 2z" fill="#d8d5ec"/></g><path d="M3 45h42v3H3z" fill="#22183d"/><path d="M8 49h32v2H8z" fill="#8d6fd1"/></svg></span><i class="marker"></i></div><strong class="score">168</strong><span class="status">领先 · 达标</span></div>
+      <div class="row" data-place="2" style="--progress:92%"><span class="rank">02</span><span class="player"><i class="avatar">M</i>Max</span><div class="track"><div class="fill"></div><span class="scribe" aria-hidden="true"><svg viewBox="0 0 48 52" role="presentation"><path d="M7 43h35v4H7z" fill="#33264d"/><path d="M10 38h29v5H10z" fill="#fff0c8"/><path d="M13 35h23v3H13z" fill="#e5d4a8"/><path d="M7 33h12v7H7z" fill="#f8f2dc"/><path d="M13 15h18v18H13z" fill="#f1bb91"/><path d="M10 15h4V8h17v4h4v11h-4v-4h-4v-5H17v5h-3v4h-4z" fill="#30204d"/><path d="M16 18h6v5h-6zM25 18h6v5h-6z" fill="#fff6df"/><path d="M21 20h5v2h-5zM18 20h3v2h-3zM26 20h3v2h-3z" fill="#30294d"/><path d="M20 26h6v2h-6z" fill="#a45069"/><path d="M10 28h22v9H10z" fill="#7868a9"/><g class="arm"><path d="M27 28h5v4h-5zM31 30h5v3h-5z" fill="#f1bb91"/><path d="M35 31l8-9 2 2-8 10z" fill="#ffda45"/><path d="M43 22l2-3 1 4-2 2z" fill="#d8d5ec"/></g><path d="M3 45h42v3H3z" fill="#22183d"/><path d="M8 49h32v2H8z" fill="#8d6fd1"/></svg></span><i class="marker"></i></div><strong class="score">154</strong><span class="status">达标</span></div>
+      <div class="row" data-place="3" style="--progress:86%"><span class="rank">03</span><span class="player"><i class="avatar">小</i>小周</span><div class="track"><div class="fill"></div><span class="scribe" aria-hidden="true"><svg viewBox="0 0 48 52" role="presentation"><path d="M7 43h35v4H7z" fill="#33264d"/><path d="M10 38h29v5H10z" fill="#fff0c8"/><path d="M13 35h23v3H13z" fill="#e5d4a8"/><path d="M7 33h12v7H7z" fill="#f8f2dc"/><path d="M13 15h18v18H13z" fill="#f1bb91"/><path d="M10 15h4V8h17v4h4v11h-4v-4h-4v-5H17v5h-3v4h-4z" fill="#30204d"/><path d="M16 18h6v5h-6zM25 18h6v5h-6z" fill="#fff6df"/><path d="M21 20h5v2h-5zM18 20h3v2h-3zM26 20h3v2h-3z" fill="#30294d"/><path d="M20 26h6v2h-6z" fill="#a45069"/><path d="M10 28h22v9H10z" fill="#7868a9"/><g class="arm"><path d="M27 28h5v4h-5zM31 30h5v3h-5z" fill="#f1bb91"/><path d="M35 31l8-9 2 2-8 10z" fill="#ffda45"/><path d="M43 22l2-3 1 4-2 2z" fill="#d8d5ec"/></g><path d="M3 45h42v3H3z" fill="#22183d"/><path d="M8 49h32v2H8z" fill="#8d6fd1"/></svg></span><i class="marker"></i></div><strong class="score">144</strong><span class="status">达标</span></div>
+      <div class="row pass" style="--progress:79%"><span class="rank">04</span><span class="player"><i class="avatar">A</i>Alex</span><div class="track"><div class="fill"></div><span class="scribe" aria-hidden="true"><svg viewBox="0 0 48 52" role="presentation"><path d="M7 43h35v4H7z" fill="#33264d"/><path d="M10 38h29v5H10z" fill="#fff0c8"/><path d="M13 35h23v3H13z" fill="#e5d4a8"/><path d="M7 33h12v7H7z" fill="#f8f2dc"/><path d="M13 15h18v18H13z" fill="#f1bb91"/><path d="M10 15h4V8h17v4h4v11h-4v-4h-4v-5H17v5h-3v4h-4z" fill="#30204d"/><path d="M16 18h6v5h-6zM25 18h6v5h-6z" fill="#fff6df"/><path d="M21 20h5v2h-5zM18 20h3v2h-3zM26 20h3v2h-3z" fill="#30294d"/><path d="M20 26h6v2h-6z" fill="#a45069"/><path d="M10 28h22v9H10z" fill="#7868a9"/><g class="arm"><path d="M27 28h5v4h-5zM31 30h5v3h-5z" fill="#f1bb91"/><path d="M35 31l8-9 2 2-8 10z" fill="#ffda45"/><path d="M43 22l2-3 1 4-2 2z" fill="#d8d5ec"/></g><path d="M3 45h42v3H3z" fill="#22183d"/><path d="M8 49h32v2H8z" fill="#8d6fd1"/></svg></span><i class="marker"></i></div><strong class="score">132</strong><span class="status">达标</span></div>
+      <div class="row pass" style="--progress:73%"><span class="rank">05</span><span class="player"><i class="avatar">陈</i>陈皮糖</span><div class="track"><div class="fill"></div><span class="scribe" aria-hidden="true"><svg viewBox="0 0 48 52" role="presentation"><path d="M7 43h35v4H7z" fill="#33264d"/><path d="M10 38h29v5H10z" fill="#fff0c8"/><path d="M13 35h23v3H13z" fill="#e5d4a8"/><path d="M7 33h12v7H7z" fill="#f8f2dc"/><path d="M13 15h18v18H13z" fill="#f1bb91"/><path d="M10 15h4V8h17v4h4v11h-4v-4h-4v-5H17v5h-3v4h-4z" fill="#30204d"/><path d="M16 18h6v5h-6zM25 18h6v5h-6z" fill="#fff6df"/><path d="M21 20h5v2h-5zM18 20h3v2h-3zM26 20h3v2h-3z" fill="#30294d"/><path d="M20 26h6v2h-6z" fill="#a45069"/><path d="M10 28h22v9H10z" fill="#7868a9"/><g class="arm"><path d="M27 28h5v4h-5zM31 30h5v3h-5z" fill="#f1bb91"/><path d="M35 31l8-9 2 2-8 10z" fill="#ffda45"/><path d="M43 22l2-3 1 4-2 2z" fill="#d8d5ec"/></g><path d="M3 45h42v3H3z" fill="#22183d"/><path d="M8 49h32v2H8z" fill="#8d6fd1"/></svg></span><i class="marker"></i></div><strong class="score">123</strong><span class="status">达标</span></div>
+      <div class="row" style="--progress:69%"><span class="rank">06</span><span class="player"><i class="avatar">D</i>David</span><div class="track"><div class="fill"></div><span class="scribe" aria-hidden="true"><svg viewBox="0 0 48 52" role="presentation"><path d="M7 43h35v4H7z" fill="#33264d"/><path d="M10 38h29v5H10z" fill="#fff0c8"/><path d="M13 35h23v3H13z" fill="#e5d4a8"/><path d="M7 33h12v7H7z" fill="#f8f2dc"/><path d="M13 15h18v18H13z" fill="#f1bb91"/><path d="M10 15h4V8h17v4h4v11h-4v-4h-4v-5H17v5h-3v4h-4z" fill="#30204d"/><path d="M16 18h6v5h-6zM25 18h6v5h-6z" fill="#fff6df"/><path d="M21 20h5v2h-5zM18 20h3v2h-3zM26 20h3v2h-3z" fill="#30294d"/><path d="M20 26h6v2h-6z" fill="#a45069"/><path d="M10 28h22v9H10z" fill="#7868a9"/><g class="arm"><path d="M27 28h5v4h-5zM31 30h5v3h-5z" fill="#f1bb91"/><path d="M35 31l8-9 2 2-8 10z" fill="#ffda45"/><path d="M43 22l2-3 1 4-2 2z" fill="#d8d5ec"/></g><path d="M3 45h42v3H3z" fill="#22183d"/><path d="M8 49h32v2H8z" fill="#8d6fd1"/></svg></span><i class="marker"></i></div><strong class="score">116</strong><span class="status">差 4 次</span></div>
+      <div class="row" style="--progress:64%"><span class="rank">07</span><span class="player"><i class="avatar">阿</i>阿杰</span><div class="track"><div class="fill"></div><span class="scribe" aria-hidden="true"><svg viewBox="0 0 48 52" role="presentation"><path d="M7 43h35v4H7z" fill="#33264d"/><path d="M10 38h29v5H10z" fill="#fff0c8"/><path d="M13 35h23v3H13z" fill="#e5d4a8"/><path d="M7 33h12v7H7z" fill="#f8f2dc"/><path d="M13 15h18v18H13z" fill="#f1bb91"/><path d="M10 15h4V8h17v4h4v11h-4v-4h-4v-5H17v5h-3v4h-4z" fill="#30204d"/><path d="M16 18h6v5h-6zM25 18h6v5h-6z" fill="#fff6df"/><path d="M21 20h5v2h-5zM18 20h3v2h-3zM26 20h3v2h-3z" fill="#30294d"/><path d="M20 26h6v2h-6z" fill="#a45069"/><path d="M10 28h22v9H10z" fill="#7868a9"/><g class="arm"><path d="M27 28h5v4h-5zM31 30h5v3h-5z" fill="#f1bb91"/><path d="M35 31l8-9 2 2-8 10z" fill="#ffda45"/><path d="M43 22l2-3 1 4-2 2z" fill="#d8d5ec"/></g><path d="M3 45h42v3H3z" fill="#22183d"/><path d="M8 49h32v2H8z" fill="#8d6fd1"/></svg></span><i class="marker"></i></div><strong class="score">108</strong><span class="status">差 12 次</span></div>
+      <div class="row" style="--progress:61%"><span class="rank">08</span><span class="player"><i class="avatar">S</i>Sam</span><div class="track"><div class="fill"></div><span class="scribe" aria-hidden="true"><svg viewBox="0 0 48 52" role="presentation"><path d="M7 43h35v4H7z" fill="#33264d"/><path d="M10 38h29v5H10z" fill="#fff0c8"/><path d="M13 35h23v3H13z" fill="#e5d4a8"/><path d="M7 33h12v7H7z" fill="#f8f2dc"/><path d="M13 15h18v18H13z" fill="#f1bb91"/><path d="M10 15h4V8h17v4h4v11h-4v-4h-4v-5H17v5h-3v4h-4z" fill="#30204d"/><path d="M16 18h6v5h-6zM25 18h6v5h-6z" fill="#fff6df"/><path d="M21 20h5v2h-5zM18 20h3v2h-3zM26 20h3v2h-3z" fill="#30294d"/><path d="M20 26h6v2h-6z" fill="#a45069"/><path d="M10 28h22v9H10z" fill="#7868a9"/><g class="arm"><path d="M27 28h5v4h-5zM31 30h5v3h-5z" fill="#f1bb91"/><path d="M35 31l8-9 2 2-8 10z" fill="#ffda45"/><path d="M43 22l2-3 1 4-2 2z" fill="#d8d5ec"/></g><path d="M3 45h42v3H3z" fill="#22183d"/><path d="M8 49h32v2H8z" fill="#8d6fd1"/></svg></span><i class="marker"></i></div><strong class="score">102</strong><span class="status">差 18 次</span></div>
+      <div class="row offline" style="--progress:54%"><span class="rank">09</span><span class="player"><i class="avatar">小</i>小雨</span><div class="track"><div class="fill"></div><span class="scribe" aria-hidden="true"><svg viewBox="0 0 48 52" role="presentation"><path d="M7 43h35v4H7z" fill="#33264d"/><path d="M10 38h29v5H10z" fill="#fff0c8"/><path d="M13 35h23v3H13z" fill="#e5d4a8"/><path d="M7 33h12v7H7z" fill="#f8f2dc"/><path d="M13 15h18v18H13z" fill="#f1bb91"/><path d="M10 15h4V8h17v4h4v11h-4v-4h-4v-5H17v5h-3v4h-4z" fill="#30204d"/><path d="M16 18h6v5h-6zM25 18h6v5h-6z" fill="#fff6df"/><path d="M21 20h5v2h-5zM18 20h3v2h-3zM26 20h3v2h-3z" fill="#30294d"/><path d="M20 26h6v2h-6z" fill="#a45069"/><path d="M10 28h22v9H10z" fill="#7868a9"/><g class="arm"><path d="M27 28h5v4h-5zM31 30h5v3h-5z" fill="#f1bb91"/><path d="M35 31l8-9 2 2-8 10z" fill="#ffda45"/><path d="M43 22l2-3 1 4-2 2z" fill="#d8d5ec"/></g><path d="M3 45h42v3H3z" fill="#22183d"/><path d="M8 49h32v2H8z" fill="#8d6fd1"/></svg></span><i class="marker"></i></div><strong class="score">91</strong><span class="status">差 29 次</span></div>
+      <div class="row out" style="--progress:37%"><span class="rank">×</span><span class="player"><i class="avatar">J</i>Jo</span><div class="track"><div class="fill"></div></div><strong class="score">62</strong><span class="status">第 1 关淘汰</span></div>
+    </div>
+    <div class="legend"><span class="legend-left"><i class="legend-line"></i>本关达标线　<span>小人奋笔改稿 · 薄荷绿表示已达标</span></span><span class="paging">十人以上将按页自动轮播　·　示例数据</span></div>
+  </section>
+</main>
+<div class="preview-tag">投屏稿件进度 · 示例数据</div>
+</body>
+</html>
